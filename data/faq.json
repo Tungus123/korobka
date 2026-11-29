@@ -1,0 +1,527 @@
+[
+  {
+    "id": "about",
+    "title": {
+      "ru": "Об университете",
+      "fr": "À propos de l'université",
+      "zh": "关于大学"
+    },
+    "items": [
+      {
+        "id": "about-history",
+        "question": {
+          "ru": "Когда был основан СмолГУ?",
+          "fr": "Quand l'Université d'État de Smolensk a-t-elle été fondée ?",
+          "zh": "斯摩棱斯克国立大学是什么时候成立的？"
+        },
+        "answer": {
+          "ru": "Университет основан 7 ноября 1918 года декретом Совета народных комиссаров. Это один из старейших университетов России и один из первых восьми университетских центров советской России. В 1930 году университет был реорганизован в два самостоятельных института — педагогический и медицинский, а в 2005 году вернул статус классического университета.",
+          "fr": "L'université a été fondée le 7 novembre 1918 par décret du Conseil des commissaires du peuple. C'est l'une des plus anciennes universités de Russie et l'un des huit premiers centres universitaires de la Russie soviétique. En 1930, elle a été réorganisée en deux instituts autonomes — pédagogique et médical — et en 2005, elle a retrouvé le statut d'université classique.",
+          "zh": "大学于1918年11月7日根据人民委员会法令成立，是俄罗斯最古老的大学之一，也是苏维埃俄国最早建立的八所大学中心之一。1930年，大学重组为师范学院和医学院两所独立学院；2005年，大学恢复古典大学地位。"
+        }
+      },
+      {
+        "id": "about-name",
+        "question": {
+          "ru": "Как официально называется университет и где он находится?",
+          "fr": "Quel est le nom officiel de l'université et où se trouve-t-elle ?",
+          "zh": "大学的正式名称是什么，位于哪里？"
+        },
+        "answer": {
+          "ru": "Полное наименование — федеральное государственное бюджетное образовательное учреждение высшего образования «Смоленский государственный университет», сокращённо — СмолГУ (SmolGU). Юридический и фактический адрес: 214000, г. Смоленск, ул. Пржевальского, д. 4. Телефоны: +7 (4812) 70-02-01 и +7 (4812) 38-31-57, e-mail: rectorat@smolgu.ru.",
+          "fr": "Nom complet : établissement fédéral d'enseignement budgétaire de l'État d'enseignement supérieur « Université d'État de Smolensk », en abrégé SmolGU. Adresse juridique et réelle : 214000, Russie, Smolensk, rue Przhevalskogo, 4. Téléphones : +7 (4812) 70-02-01 et +7 (4812) 38-31-57 ; e-mail : rectorat@smolgu.ru.",
+          "zh": "全称为“联邦国家预算高等教育机构‘斯摩棱斯克国立大学’”，简称斯摩棱斯克国立大学（SmolGU）。法定地址和实际地址：214000，斯摩棱斯克市普热瓦利斯基街4号。电话：+7 (4812) 70-02-01、+7 (4812) 38-31-57；电子邮箱：rectorat@smolgu.ru。"
+        }
+      },
+      {
+        "id": "about-founder",
+        "question": {
+          "ru": "Кто учредитель университета?",
+          "fr": "Qui est le fondateur de l'université ?",
+          "zh": "大学的创办者是谁？"
+        },
+        "answer": {
+          "ru": "Учредитель и собственник имущества — Российская Федерация. Функции и полномочия учредителя осуществляет Министерство науки и высшего образования Российской Федерации. Университет является федеральным государственным бюджетным учреждением высшего образования и действует на основании устава.",
+          "fr": "Le fondateur et propriétaire des biens est la Fédération de Russie. Les fonctions et pouvoirs du fondateur sont exercés par le Ministère des sciences et de l'enseignement supérieur de la Fédération de Russie. L'université est un établissement fédéral public budgétaire d'enseignement supérieur régi par ses statuts.",
+          "zh": "大学的创办者和财产所有者为俄罗斯联邦，创办者的职能和权限由俄罗斯联邦科学与高等教育部行使。大学是联邦国家预算高等教育机构，依据章程开展活动。"
+        }
+      },
+      {
+        "id": "about-programs",
+        "question": {
+          "ru": "Какие программы обучения есть в университете?",
+          "fr": "Quels programmes d'études l'université propose-t-elle ?",
+          "zh": "大学开设哪些教育项目？"
+        },
+        "answer": {
+          "ru": "Университет реализует программы высшего образования — бакалавриат, специалитет, магистратуру и программы подготовки научно-педагогических кадров в аспирантуре. Также действуют программы среднего профессионального образования, дополнительные общеобразовательные и дополнительные профессиональные программы.",
+          "fr": "L'université propose des programmes d'enseignement supérieur — licence, spécialité, master et formation de cadres scientifiques et pédagogiques en doctorat. Elle propose également des programmes d'enseignement professionnel secondaire ainsi que des programmes complémentaires généraux et professionnels.",
+          "zh": "大学开设高等教育项目：本科、专家学位、硕士和研究生（副博士）培养项目。此外还开设中等职业教育项目、补充普通教育项目和补充职业项目。"
+        }
+      },
+      {
+        "id": "about-management",
+        "question": {
+          "ru": "Кто управляет университетом?",
+          "fr": "Qui dirige l'université ?",
+          "zh": "大学由谁管理？"
+        },
+        "answer": {
+          "ru": "Органами управления являются конференция работников и обучающихся, учёный совет, ректор и попечительский совет. Ректор избирается тайным голосованием на конференции на срок до 5 лет и утверждается Министерством. Текущее руководство университетом осуществляет ректор.",
+          "fr": "Les organes de gestion sont la conférence des personnels et des étudiants, le conseil scientifique, le recteur et le conseil de tutelle. Le recteur est élu au scrutin secret par la conférence pour une durée maximale de 5 ans et approuvé par le Ministère. La direction courante de l'université est assurée par le recteur.",
+          "zh": "大学管理机构包括教职工和学生代表会议、学术委员会、校长和监事会。校长由代表会议以无记名投票选举产生，任期最长5年，并报部批准。大学日常工作由校长领导。"
+        }
+      },
+      {
+        "id": "about-campus",
+        "question": {
+          "ru": "Что есть в кампусе университета?",
+          "fr": "Que comprend le campus de l'université ?",
+          "zh": "大学校园里有哪些设施？"
+        },
+        "answer": {
+          "ru": "В кампусе расположены учебные корпуса, зальный корпус, библиотека, столовая, спортивный комплекс и концертный зал. Для иногородних студентов работают общежития в центральной части Смоленска. Университет также располагает военным учебным центром и центром тестирования иностранных граждан.",
+          "fr": "Le campus comprend des bâtiments d'enseignement, le bâtiment des fêtes, une bibliothèque, une cantine, un complexe sportif et une salle de concert. Des foyers étudiants, situés dans le centre de Smolensk, accueillent les étudiants non résidents. L'université dispose aussi d'un centre d'instruction militaire et d'un centre de tests pour les citoyens étrangers.",
+          "zh": "校园内设有教学楼、礼堂楼、图书馆、食堂、体育中心和音乐厅。学校在斯摩棱斯克市中心设有学生宿舍，供非本地学生居住。大学还设有军事训练中心和外国公民测试中心。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "study",
+    "title": {
+      "ru": "Учёба и кампус",
+      "fr": "Études et campus",
+      "zh": "学习与校园"
+    },
+    "items": [
+      {
+        "id": "study-language",
+        "question": {
+          "ru": "На каком языке ведётся обучение?",
+          "fr": "Dans quelle langue les cours sont-ils dispensés ?",
+          "zh": "教学使用什么语言？"
+        },
+        "answer": {
+          "ru": "Обучение по основным и дополнительным образовательным программам ведётся на государственном языке Российской Федерации — русском. Отдельные программы или их части могут реализовываться на иностранном языке, если это предусмотрено образовательной программой. В рамках дополнительных программ преподаётся дисциплина «Русский язык как иностранный».",
+          "fr": "Les études sont dispensées dans la langue d'État de la Fédération de Russie, le russe. Certains programmes ou parties de programme peuvent être enseignés en langue étrangère si le programme d'études le prévoit. Le russe langue étrangère est enseigné dans le cadre des programmes complémentaires.",
+          "zh": "主要和补充教育项目均以俄罗斯联邦国家语言——俄语授课。如教育项目有规定，部分项目或其部分内容可用外语授课。补充教育项目框架内开设“俄语作为外语”课程。"
+        }
+      },
+      {
+        "id": "study-faculties",
+        "question": {
+          "ru": "Какие факультеты есть в университете?",
+          "fr": "Quelles facultés compte l'université ?",
+          "zh": "大学有哪些院系？"
+        },
+        "answer": {
+          "ru": "В университете восемь факультетов: естественно-географический, искусства и дизайна, истории и права, психолого-педагогический, социологический, физико-математический, филологический и экономики и управления. На них работают 30 кафедр.",
+          "fr": "L'université compte huit facultés : géographie et sciences naturelles, arts et design, histoire et droit, psychologie et pédagogie, sociologie, physique et mathématiques, philologie, économie et gestion. Elles réunissent 30 chaires.",
+          "zh": "大学设有八个系：自然地理系、艺术与设计系、历史与法律系、心理教育系、社会学系、物理数学系、语言学系、经济与管理系。共设30个教研室。"
+        }
+      },
+      {
+        "id": "study-numbers",
+        "question": {
+          "ru": "Сколько студентов и программ в университете?",
+          "fr": "Combien d'étudiants et de programmes l'université compte-t-elle ?",
+          "zh": "大学有多少学生和教育项目？"
+        },
+        "answer": {
+          "ru": "В университете обучается почти 5 тысяч студентов, работают 291 преподаватель и 30 кафедр. Подготовка ведётся более чем по 130 образовательным программам бакалавриата, специалитета, магистратуры и аспирантуры.",
+          "fr": "L'université compte près de 5 000 étudiants, 291 enseignants et 30 chaires. Elle propose plus de 130 programmes de licence, de spécialité, de master et de doctorat.",
+          "zh": "大学有近5000名学生、291名教师和30个教研室，开设130多个本科、专家学位、硕士和研究生教育项目。"
+        }
+      },
+      {
+        "id": "study-sport",
+        "question": {
+          "ru": "Где можно заниматься спортом?",
+          "fr": "Où peut-on faire du sport ?",
+          "zh": "在哪里可以锻炼身体？"
+        },
+        "answer": {
+          "ru": "Многофункциональный спортивный комплекс находится по адресу: ул. Пржевальского, д. 4. Тренажёрный зал работает с понедельника по пятницу с 14:00 до 20:00 и в субботу с 10:00 до 14:00; воскресенье — выходной.",
+          "fr": "Le complexe sportif multifonctionnel se trouve au 4, rue Przhevalskogo. La salle de musculation est ouverte du lundi au vendredi de 14 h 00 à 20 h 00 et le samedi de 10 h 00 à 14 h 00 ; elle est fermée le dimanche.",
+          "zh": "多功能体育中心位于普热瓦利斯基街4号。健身房周一至周五14:00至20:00、周六10:00至14:00开放，周日闭馆。"
+        }
+      },
+      {
+        "id": "study-canteen",
+        "question": {
+          "ru": "Где находится столовая?",
+          "fr": "Où se trouve la cantine ?",
+          "zh": "食堂在哪里？"
+        },
+        "answer": {
+          "ru": "Столовая университета расположена по адресу: ул. Пржевальского, д. 4. Рядом находятся учебные корпуса, библиотека и общежитие № 4.",
+          "fr": "La cantine de l'université se trouve au 4, rue Przhevalskogo. Les bâtiments d'enseignement, la bibliothèque et le foyer n° 4 sont à proximité.",
+          "zh": "大学食堂位于普热瓦利斯基街4号。附近有教学楼、图书馆和4号学生宿舍。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "dorm-checkin",
+    "title": {
+      "ru": "Общежитие: заселение",
+      "fr": "Foyer étudiant : emménagement",
+      "zh": "学生宿舍：入住"
+    },
+    "items": [
+      {
+        "id": "dorm-who",
+        "question": {
+          "ru": "Кто может получить место в общежитии?",
+          "fr": "Qui peut obtenir une place au foyer étudiant ?",
+          "zh": "谁可以申请学生宿舍床位？"
+        },
+        "answer": {
+          "ru": "Общежитие предназначено для временного проживания иногородних студентов и аспирантов очной формы обучения в пределах имеющихся мест. Иностранные граждане, принятые по межгосударственным договорам, размещаются на общих основаниях, кроме отдельных категорий. Места распределяются по личным заявлениям и спискам на заселение.",
+          "fr": "Le foyer est destiné au séjour temporaire des étudiants et doctorants non résidents inscrits à temps plein, dans la limite des places disponibles. Les citoyens étrangers admis en vertu d'accords interétatiques sont hébergés sur les mêmes bases que les autres, à l'exception de certaines catégories. Les places sont attribuées sur demande personnelle et selon les listes d'emménagement.",
+          "zh": "宿舍用于非本地全日制学生和研究生在现有床位范围内临时居住。根据国家间协议录取的外国公民，除个别类别外，与其他学生按一般规定安排住宿。床位根据个人申请和入住名单分配。"
+        }
+      },
+      {
+        "id": "dorm-contract",
+        "question": {
+          "ru": "Как получить место и заключить договор?",
+          "fr": "Comment obtenir une place et conclure le contrat ?",
+          "zh": "如何获得床位并签订合同？"
+        },
+        "answer": {
+          "ru": "Нужно подать личное заявление в деканат. На основании списка на заселение деканат готовит договор найма жилого помещения на весь срок обучения; договор визирует декан или его заместитель и подписывает уполномоченный представитель администрации. Один экземпляр остаётся у студента, второй хранится в деканате. Одновременно оформляется пропуск в общежитие с фотографией.",
+          "fr": "Il faut déposer une demande personnelle au décanat. Sur la base de la liste d'emménagement, le décanat prépare un contrat de location pour toute la durée des études ; il est visé par le doyen ou son adjoint et signé par un représentant autorisé de l'administration. Un exemplaire reste à l'étudiant, l'autre est conservé au décanat. Un laissez-passer avec photographie est délivré en même temps.",
+          "zh": "需向系办提交个人申请。系办根据入住名单拟定覆盖整个学习期限的住房租赁合同，由系主任或其副手签注，并由大学行政部门授权代表签署。合同一式两份，一份由学生保存，另一份由系办保存。同时办理带照片的宿舍通行证。"
+        }
+      },
+      {
+        "id": "dorm-dates",
+        "question": {
+          "ru": "Когда проходит заселение и какие документы взять?",
+          "fr": "Quand a lieu l'emménagement et quels documents faut-il apporter ?",
+          "zh": "什么时候可以入住，需要携带哪些文件？"
+        },
+        "answer": {
+          "ru": "Заселение обычно проходит с 30 августа по 2 сентября, а также в течение года по мере освобождения мест. При себе нужно иметь договор найма, паспорт (для семейных пар — также свидетельство о браке) и пропуск. Студент, не заселившийся в течение 10 дней, теряет право на проживание. При заселении проводится инструктаж по правилам проживания, пожарной безопасности и использованию электроприборов.",
+          "fr": "L'emménagement a généralement lieu du 30 août au 2 septembre, puis tout au long de l'année au fur et à mesure de la libération des places. Il faut présenter le contrat de location, le passeport (et l'acte de mariage pour les couples mariés) ainsi que le laissez-passer. L'étudiant qui n'emménage pas dans un délai de 10 jours perd le droit de résider au foyer. À l'arrivée, une séance d'information porte sur le règlement, la sécurité incendie et l'usage des appareils électriques.",
+          "zh": "入住通常在8月30日至9月2日进行，全年床位空出时也可办理。办理时需携带住房租赁合同、护照（已婚者还需结婚证）和通行证。10日内未入住的学生将失去住宿资格。入住时须接受有关住宿规则、消防安全和电器使用的培训。"
+        }
+      },
+      {
+        "id": "dorm-registration",
+        "question": {
+          "ru": "Нужна ли регистрация по месту пребывания?",
+          "fr": "Faut-il s'enregistrer à son lieu de séjour ?",
+          "zh": "需要办理临时居住登记吗？"
+        },
+        "answer": {
+          "ru": "Да, все проживающие обязаны зарегистрироваться по месту пребывания в порядке, установленном законодательством Российской Федерации. Регистрацию оформляет сотрудник паспортного стола университета при содействии заведующего общежитием. Если студент не зарегистрирован в течение месяца, договор найма расторгается досрочно.",
+          "fr": "Oui, tous les résidents doivent s'enregistrer à leur lieu de séjour selon la procédure prévue par la législation russe. L'enregistrement est effectué par l'agent du service des passeports de l'université, avec l'aide du responsable du foyer. Si l'étudiant n'est pas enregistré dans un délai d'un mois, le contrat de location est résilié par anticipation.",
+          "zh": "需要。所有住宿人员必须按俄罗斯联邦法律规定的程序办理临时居住地登记。登记由大学证件管理员在宿舍管理员协助下办理。学生一个月内未办理登记的，住房租赁合同提前解除。"
+        }
+      },
+      {
+        "id": "dorm-payment",
+        "question": {
+          "ru": "Сколько стоит проживание и как оплачивать?",
+          "fr": "Combien coûte le séjour et comment payer ?",
+          "zh": "住宿费用是多少，如何缴费？"
+        },
+        "answer": {
+          "ru": "Проживание платное. Размер платы за жилую площадь и коммунальные услуги устанавливается приказом ректора по согласованию со студенческим самоуправлением. Платить нужно в установленные сроки: при задолженности договор расторгается, а долг может быть взыскан через суд. При досрочном расторжении договора внесённая плата не возвращается. Разрешённые дополнительные электроприборы оплачиваются вместе с проживанием.",
+          "fr": "Le séjour est payant. Le montant du loyer et des charges est fixé par arrêté du recteur, en accord avec l'autogestion étudiante. Le paiement doit être effectué dans les délais : en cas de dette, le contrat est résilié et la dette peut être recouvrée par voie judiciaire. En cas de résiliation anticipée, la somme versée n'est pas remboursée. Les appareils électriques supplémentaires autorisés sont payés avec le loyer.",
+          "zh": "住宿为有偿服务。住房和公共服务费用标准由校长令与学生自治机构协商确定。须在规定期限内缴费；欠费将导致合同解除，欠款可通过司法程序追缴。合同提前解除的，已缴费用不予退还。获准使用的额外电器费用与住宿费一并缴纳。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "dorm-rules",
+    "title": {
+      "ru": "Правила проживания",
+      "fr": "Règles de vie au foyer",
+      "zh": "住宿规定"
+    },
+    "items": [
+      {
+        "id": "rules-pass",
+        "question": {
+          "ru": "Как действует пропускной режим?",
+          "fr": "Comment fonctionne le contrôle des accès ?",
+          "zh": "宿舍的出入制度是怎样的？"
+        },
+        "answer": {
+          "ru": "Вход в общежитие — по пропуску. С 21:00 до 6:00 в общежитие допускаются только проживающие при предъявлении пропуска. При утере или передаче пропуска студент несёт дисциплинарную и материальную ответственность. Пропуск продлевается деканатом в начале учебного года, а при выселении сдаётся заведующему общежитием.",
+          "fr": "L'entrée au foyer se fait sur présentation du laissez-passer. De 21 h 00 à 6 h 00, seuls les résidents peuvent entrer, sur présentation de leur laissez-passer. En cas de perte ou de transmission du laissez-passer, l'étudiant encourt une responsabilité disciplinaire et matérielle. Le laissez-passer est prolongé par le décanat au début de l'année universitaire et remis au responsable du foyer lors du départ.",
+          "zh": "进入宿舍须出示通行证。21:00至6:00，仅限住宿人员凭通行证进入。通行证遗失或转交他人，学生将承担纪律和物质责任。通行证于学年开始时由系办延期，搬离时交还宿舍管理员。"
+        }
+      },
+      {
+        "id": "rules-guests",
+        "question": {
+          "ru": "Можно ли принимать гостей?",
+          "fr": "Peut-on recevoir des visiteurs ?",
+          "zh": "可以接待访客吗？"
+        },
+        "answer": {
+          "ru": "Гости могут находиться в общежитии с 15:00 до 21:00. На входе они оставляют документ, удостоверяющий личность, на посту охраны; встречать и сопровождать их должен проживающий, который также оставляет свой документ. Дежурный записывает гостя и время прихода и ухода. За своевременный уход гостя и соблюдение правил отвечают и гость, и принимающий. Близкие родственники могут оставаться дольше по согласованию с администрацией.",
+          "fr": "Les visiteurs peuvent séjourner au foyer de 15 h 00 à 21 h 00. À l'entrée, ils déposent une pièce d'identité au poste de sécurité ; le résident qui les accueille et les accompagne dépose également la sienne. Le veilleur consigne le visiteur ainsi que les heures d'arrivée et de départ. Le visiteur et son hôte sont responsables du départ à temps et du respect du règlement. Les proches parents peuvent rester plus longtemps avec l'accord de l'administration.",
+          "zh": "访客可在15:00至21:00期间在宿舍停留。访客须在保安岗留下身份证件，由邀请并陪同的住宿人员接待，该住宿人员也须留下自己的证件。值班员登记访客及进出时间。访客按时离开并遵守规定，由访客和邀请人共同负责。近亲属经大学和宿舍管理部门同意可延长停留时间。"
+        }
+      },
+      {
+        "id": "rules-quiet",
+        "question": {
+          "ru": "Какие действуют правила тишины и мероприятий?",
+          "fr": "Quelles sont les règles de calme et d'organisation des événements ?",
+          "zh": "关于安静和活动有哪些规定？"
+        },
+        "answer": {
+          "ru": "Соблюдать тишину нужно в комнатах, помещениях для самостоятельных занятий и общих пространствах. Мероприятия в общежитии и на прилегающей территории проводятся по заявкам, согласованным с деканатом, администрацией общежития и студсоветом, и заканчиваются не позднее 23:00. Использовать звукоусиливающую аппаратуру и громко разговаривать можно только так, чтобы не мешать соседям.",
+          "fr": "Le calme doit être respecté dans les chambres, les salles de travail et les espaces communs. Les manifestations au foyer et sur le territoire adjacent se tiennent sur demande approuvée par le décanat, l'administration du foyer et le conseil étudiant, et se terminent au plus tard à 23 h 00. L'usage d'appareils à haut-parleur et les conversations bruyantes ne sont autorisés que dans la mesure où ils ne gênent pas les voisins.",
+          "zh": "在房间、自习室和公共区域须保持安静。宿舍及周边区域的活动须按经系办、宿舍管理部门和学生委员会同意的申请举办，并于23:00前结束。使用扩音设备和大声交谈不得影响邻居。"
+        }
+      },
+      {
+        "id": "rules-cleaning",
+        "question": {
+          "ru": "Как организованы уборка и дежурства?",
+          "fr": "Comment sont organisés le nettoyage et les services ?",
+          "zh": "清洁和值日如何安排？"
+        },
+        "answer": {
+          "ru": "Проживающие ежедневно убирают свои комнаты, а кухню — по установленному графику дежурств. Нужно поддерживать чистоту в комнатах и местах общего пользования и бережно относиться к имуществу. Запрещено оставлять мусор в коридорах, на кухне и в других общих помещениях. Каждую неделю санитарная комиссия студсовета оценивает состояние комнат и заполняет «Экран санитарного состояния».",
+          "fr": "Les résidents nettoient quotidiennement leur chambre et la cuisine selon le planning de service établi. Ils doivent maintenir la propreté dans les chambres et les lieux communs et prendre soin des biens. Il est interdit de laisser des déchets dans les couloirs, la cuisine et les autres espaces communs. Chaque semaine, la commission sanitaire du conseil étudiant évalue l'état des chambres et remplit l'« Écran sanitaire ».",
+          "zh": "住宿人员每日打扫自己的房间，厨房按规定的值日表打扫；须保持房间和公共区域清洁，爱护财物。禁止在走廊、厨房等公共区域遗留垃圾。学生委员会卫生委员会每周检查房间卫生状况并填写“卫生状况公示栏”。"
+        }
+      },
+      {
+        "id": "rules-appliances",
+        "question": {
+          "ru": "Можно ли пользоваться своими электроприборами?",
+          "fr": "Peut-on utiliser ses propres appareils électriques ?",
+          "zh": "可以使用自带的电器吗？"
+        },
+        "answer": {
+          "ru": "Разрешённые дополнительные электроприборы должны быть исправны и зарегистрированы в журнале заведующего общежитием; за них взимается плата вместе с проживанием. При первом обнаружении незарегистрированного прибора с нарушителя взимается плата за период с начала учебного года, при повторном — договор расторгается. Использование запрещённых приборов влечёт расторжение договора.",
+          "fr": "Les appareils électriques supplémentaires autorisés doivent être en bon état et enregistrés dans le registre du responsable du foyer ; leur usage est facturé avec le loyer. À la première découverte d'un appareil non enregistré, le paiement est perçu pour la période écoulée depuis le début de l'année universitaire ; en cas de récidive, le contrat est résilié. L'utilisation d'appareils interdits entraîne la résiliation du contrat.",
+          "zh": "获准使用的额外电器须保持完好，并在宿舍管理员日志中登记，费用与住宿费一并收取。首次发现未登记电器的，收取自本学年开始以来的费用；再次发现的，解除合同。使用禁止使用的电器将导致合同解除。"
+        }
+      },
+      {
+        "id": "rules-forbidden",
+        "question": {
+          "ru": "Что запрещено в общежитии?",
+          "fr": "Qu'est-il interdit au foyer ?",
+          "zh": "宿舍内禁止哪些行为？"
+        },
+        "answer": {
+          "ru": "Запрещено самовольно переезжать в другую комнату и переносить мебель, проводить электромонтажные работы и менять замки без разрешения, курить, употреблять алкоголь и наркотики, использовать открытый огонь и хранить взрывчатые или легковоспламеняющиеся вещества, держать животных, шуметь, размещать объявления вне отведённых мест, мыть и сушить вещи вне специальных помещений, совершать противоправные действия и мешать работе администрации.",
+          "fr": "Il est interdit de changer de chambre ou de déplacer des meubles sans autorisation, d'effectuer des travaux électriques ou de changer les serrures sans autorisation, de fumer, de consommer de l'alcool ou des drogues, d'utiliser une flamme nue, de conserver des substances explosives ou inflammables, de garder des animaux, de faire du bruit, d'afficher des annonces hors des emplacements prévus, de laver et sécher le linge hors des locaux prévus, de commettre des actes illégaux ou d'entraver le travail de l'administration.",
+          "zh": "禁止擅自换房或搬动家具，未经许可进行电气施工或更换门锁，吸烟、饮酒或吸毒，使用明火，存放爆炸性或易燃物质，饲养动物，制造噪声，在规定地点以外张贴公告，在规定场所外洗涤和晾晒衣物，实施违法行为或妨碍管理部门工作。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "dorm-rights",
+    "title": {
+      "ru": "Права, обязанности и ответственность",
+      "fr": "Droits, obligations et responsabilité",
+      "zh": "权利、义务与责任"
+    },
+    "items": [
+      {
+        "id": "rights-list",
+        "question": {
+          "ru": "Какие права есть у проживающих?",
+          "fr": "Quels sont les droits des résidents ?",
+          "zh": "住宿人员享有哪些权利？"
+        },
+        "answer": {
+          "ru": "Проживающие вправе занимать предоставленную комнату весь период обучения при соблюдении правил и договора, пользоваться помещениями для занятий, культурно-бытовыми помещениями, оборудованием и инвентарём, обращаться в администрацию с просьбой о ремонте и замене неисправного оборудования, участвовать в формировании студсовета и быть избранными в него, участвовать через студсовет в решении вопросов проживания и досуга, пользоваться электроприборами с соблюдением правил безопасности.",
+          "fr": "Les résidents ont le droit d'occuper la chambre attribuée pendant toute la durée des études, sous réserve du respect du règlement et du contrat, d'utiliser les salles de travail, les locaux culturels et ménagers, les équipements et le matériel, de demander à l'administration la réparation et le remplacement du matériel défectueux, de participer à la formation du conseil étudiant et d'être élus en son sein, de participer par son intermédiaire à l'amélioration des conditions de vie et des loisirs et d'utiliser les appareils électriques dans le respect des règles de sécurité.",
+          "zh": "住宿人员有权在遵守条例和合同的前提下，在整个学习期间居住于所分配的房间；使用自习室、文化生活用房、设备和用具；向宿舍管理部门提出及时维修和更换故障设备的请求；参与宿舍学生委员会的组建并有权当选；通过学生委员会参与改善居住条件和休闲活动；在遵守安全规则的前提下使用电器。"
+        }
+      },
+      {
+        "id": "duties-list",
+        "question": {
+          "ru": "Какие обязанности есть у проживающих?",
+          "fr": "Quelles sont les obligations des résidents ?",
+          "zh": "住宿人员有哪些义务？"
+        },
+        "answer": {
+          "ru": "Проживающие обязаны соблюдать договор и правила, своевременно вносить плату, соблюдать пропускной режим и время приёма гостей, поддерживать порядок и чистоту, бережно относиться к имуществу и возмещать ущерб, закрывать окна и двери при выходе, экономить воду, тепло и электричество, обеспечивать доступ администрации в комнату для проверки и профилактических работ, участвовать в благоустройстве территории по планам студсовета.",
+          "fr": "Les résidents sont tenus de respecter le contrat et le règlement, de payer en temps voulu, de respecter le contrôle des accès et les horaires des visiteurs, de maintenir l'ordre et la propreté, de prendre soin des biens et de réparer les dommages, de fermer fenêtres et portes en sortant, d'économiser l'eau, la chaleur et l'électricité, de laisser l'administration accéder à la chambre pour les contrôles et travaux préventifs et de participer à l'aménagement du territoire selon les plans du conseil étudiant.",
+          "zh": "住宿人员必须遵守合同和条例，按时缴费，遵守出入制度和访客时间，保持秩序和清洁，爱护财物并赔偿损失，离开时关好门窗，节约水、热和电，允许管理部门进入房间进行检查和预防性工作，并按学生委员会计划参与区域美化。"
+        }
+      },
+      {
+        "id": "rights-council",
+        "question": {
+          "ru": "Чем занимается студенческий совет общежития?",
+          "fr": "De quoi s'occupe le conseil étudiant du foyer ?",
+          "zh": "宿舍学生委员会负责什么？"
+        },
+        "answer": {
+          "ru": "В общежитии избирается студенческий совет, который представляет интересы проживающих. Он координирует работу ответственных по комнатам, организует самообслуживание и общественно полезные работы, помогает администрации контролировать сохранность имущества, организует культурные и досуговые мероприятия и вносит предложения об улучшении условий. В общежитии также работает санитарная комиссия, а в каждой комнате избирается ответственный.",
+          "fr": "Un conseil étudiant est élu au foyer et représente les intérêts des résidents. Il coordonne les responsables de chambre, organise l'auto-entretien et les travaux d'utilité publique, aide l'administration à contrôler la conservation des biens, organise des activités culturelles et de loisirs et formule des propositions d'amélioration des conditions. Une commission sanitaire est également élue et un responsable est désigné dans chaque chambre.",
+          "zh": "宿舍选举产生学生委员会，代表住宿学生利益。学生委员会协调各房间长的工作，组织自助服务和公益劳动，协助管理部门监督财产保全，组织文化和休闲活动，并提出改善条件的建议。宿舍还设有卫生委员会，每个房间推选一名房间长。"
+        }
+      },
+      {
+        "id": "rights-liability",
+        "question": {
+          "ru": "Какая ответственность предусмотрена за нарушения?",
+          "fr": "Quelles responsabilités sont prévues en cas de violation ?",
+          "zh": "违反规定要承担什么责任？"
+        },
+        "answer": {
+          "ru": "За нарушение правил к проживающим могут применяться меры общественного, дисциплинарного и материального воздействия. Дисциплинарные взыскания — предупреждение, выговор и отчисление из университета; они применяются приказом ректора. За ущерб имуществу общежития, в том числе за утрату пропуска, студент несёт материальную ответственность. Договор найма может быть расторгнут по приказу ректора.",
+          "fr": "En cas de violation du règlement, des mesures sociales, disciplinaires et matérielles peuvent être appliquées aux résidents. Les sanctions disciplinaires sont l'avertissement, le blâme et l'exclusion de l'université ; elles sont prononcées par arrêté du recteur. L'étudiant est matériellement responsable des dommages aux biens du foyer, y compris en cas de perte du laissez-passer. Le contrat de location peut être résilié par arrêté du recteur.",
+          "zh": "违反规定的，可对住宿人员采取社会、纪律和物质方面的措施。纪律处分包括警告、训诫和开除学籍，由校长令作出。损坏宿舍财产（包括遗失通行证）的，学生承担物质责任。住房租赁合同可依据校长令解除。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "dorm-leaving",
+    "title": {
+      "ru": "Выезд и выселение",
+      "fr": "Départ et sortie du foyer",
+      "zh": "离校与搬离"
+    },
+    "items": [
+      {
+        "id": "leave-long",
+        "question": {
+          "ru": "Что делать при отъезде на длительный срок?",
+          "fr": "Que faire en cas de départ de longue durée ?",
+          "zh": "长期离开时需要做什么？"
+        },
+        "answer": {
+          "ru": "При отъезде на каникулы, стажировку или обучение в другом вузе более чем на три месяца нужно сдать комнату или место в хорошем состоянии; за этот период плата не взимается. При повреждении или недостаче имущества ущерб возмещается в полном объёме. Личные вещи можно оставить в камере хранения; за вещи, не сданные в камеру хранения, администрация ответственности не несёт.",
+          "fr": "En cas de départ en vacances, en stage ou pour une formation de plus de trois mois dans un autre établissement, le résident doit remettre la chambre ou la place en bon état ; aucune redevance n'est perçue pour cette période. En cas de détérioration ou de manque de biens, le dommage est remboursé intégralement. Les effets personnels peuvent être déposés à la consigne ; l'administration n'est pas responsable des objets non déposés.",
+          "zh": "因度假、实习或赴其他高校学习超过三个月而离开时，住宿人员须将房间或床位按良好状态交还，该期间不收取住宿费。如财产损坏或短缺，须全额赔偿。个人物品可存入寄存处；未交存保管的物品，管理部门不承担责任。"
+        }
+      },
+      {
+        "id": "leave-checkout",
+        "question": {
+          "ru": "Как проходит выселение?",
+          "fr": "Comment se déroule la sortie du foyer ?",
+          "zh": "搬离手续如何办理？"
+        },
+        "answer": {
+          "ru": "При досрочном расторжении или окончании договора нужно освободить место в течение трёх дней, сдать его и полученное имущество в исправном состоянии по обходному листу и погасить задолженность. Подпись заведующего общежитием в обходном листе обязательна, её контролирует деканат. Это правило действует также при академическом отпуске, призыве на военную службу, переводе на заочную форму и в других подобных случаях.",
+          "fr": "En cas de résiliation anticipée ou d'expiration du contrat, le résident doit libérer la place dans un délai de trois jours, la remettre en bon état ainsi que le matériel reçu, selon la feuille de décharge, et régler ses dettes. La signature du responsable du foyer sur la feuille de décharge est obligatoire et contrôlée par le décanat. Cette règle s'applique aussi en cas de congé académique, d'appel au service militaire, de passage à l'enseignement par correspondance, etc.",
+          "zh": "合同提前解除或期满时，住宿人员须在3日内腾出床位，凭离宿交接单将床位及所领用具按完好状态交还，并结清欠费。离宿交接单上宿舍管理员的签字为必需，由系办监督。本规定同样适用于休学、应征入伍、转为函授学习等情况。"
+        }
+      },
+      {
+        "id": "leave-termination",
+        "question": {
+          "ru": "В каких случаях договор расторгается?",
+          "fr": "Dans quels cas le contrat est-il résilié ?",
+          "zh": "哪些情况下合同会被解除？"
+        },
+        "answer": {
+          "ru": "Договор найма расторгается по приказу ректора в случаях, предусмотренных договором и правилами, по личному заявлению студента, при отчислении, при нарушении условий договора и в иных случаях, предусмотренных законодательством Российской Федерации. Отдельно договор расторгается при отсутствии регистрации в течение месяца, задолженности по оплате, использовании запрещённых электроприборов и грубых нарушениях правил проживания.",
+          "fr": "Le contrat de location est résilié par arrêté du recteur dans les cas prévus par le contrat et le règlement, sur demande personnelle de l'étudiant, en cas d'exclusion, en cas de violation des conditions du contrat et dans d'autres cas prévus par la législation russe. Le contrat est notamment résilié en cas d'absence d'enregistrement pendant un mois, de dette de paiement, d'utilisation d'appareils électriques interdits ou de violations graves du règlement.",
+          "zh": "住房租赁合同依据校长令在以下情况下解除：合同和条例规定的情形、学生本人申请、被开除学籍、违反合同条件以及俄罗斯联邦法律规定的其他情形。特别是：一个月内未办理登记、欠缴费用、使用禁止使用的电器或严重违反住宿规定的，合同将被解除。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "contacts",
+    "title": {
+      "ru": "Контакты и помощь",
+      "fr": "Contacts et aide",
+      "zh": "联系方式与帮助"
+    },
+    "items": [
+      {
+        "id": "contacts-international",
+        "question": {
+          "ru": "Куда обращаться иностранному студенту?",
+          "fr": "À qui s'adresser en tant qu'étudiant étranger ?",
+          "zh": "外国学生可以向哪里求助？"
+        },
+        "answer": {
+          "ru": "За помощью по вопросам обучения, документов, визы и адаптации отвечает международный отдел. Адрес: г. Смоленск, ул. Пржевальского, д. 4, корпус № 2, кабинет 116. Телефон: +7 (4812) 700-237, e-mail: intdep@smolgu.ru. Начальник отдела — Елена Валерьевна Васильева.",
+          "fr": "Le département international aide les étudiants étrangers pour les questions d'études, de documents, de visa et d'adaptation. Adresse : Smolensk, rue Przhevalskogo, 4, bâtiment n° 2, bureau 116. Téléphone : +7 (4812) 700-237 ; e-mail : intdep@smolgu.ru. La directrice du département est Elena Valérievna Vassilieva.",
+          "zh": "国际处负责协助外国学生处理学习、证件、签证和适应等问题。地址：斯摩棱斯克市普热瓦利斯基街4号2号楼116室。电话：+7 (4812) 700-237；邮箱：intdep@smolgu.ru。国际处处长：叶莲娜·瓦列里耶芙娜·瓦西里耶娃。"
+        }
+      },
+      {
+        "id": "contacts-admission",
+        "question": {
+          "ru": "Как связаться с приёмной комиссией?",
+          "fr": "Comment contacter le comité d'admission ?",
+          "zh": "如何联系招生委员会？"
+        },
+        "answer": {
+          "ru": "Приёмная комиссия находится по адресу: г. Смоленск, ул. Пржевальского, д. 4, зальный корпус, кабинет 6. Телефон: +7 (910) 728-94-48, звонки принимаются по будням с 10:00 до 17:00, перерыв с 13:00 до 14:00. E-mail: abiturient@smolgu.ru.",
+          "fr": "Le comité d'admission se trouve à Smolensk, rue Przhevalskogo, 4, bâtiment des fêtes, bureau 6. Téléphone : +7 (910) 728-94-48, du lundi au vendredi de 10 h 00 à 17 h 00, pause de 13 h 00 à 14 h 00. E-mail : abiturient@smolgu.ru.",
+          "zh": "招生委员会地址：斯摩棱斯克市普热瓦利斯基街4号礼堂楼6室。电话：+7 (910) 728-94-48，周一至周五10:00至17:00接听，13:00至14:00午休。邮箱：abiturient@smolgu.ru。"
+        }
+      },
+      {
+        "id": "contacts-library",
+        "question": {
+          "ru": "Как работает библиотека?",
+          "fr": "Quels sont les horaires de la bibliothèque ?",
+          "zh": "图书馆的开放时间是什么？"
+        },
+        "answer": {
+          "ru": "Библиотека расположена по адресу: ул. Пржевальского, д. 2а. Отдел обслуживания (абонемент и читальный зал) работает по будням с 09:00 до 18:00, в субботу с 09:00 до 17:00 работает только абонемент; воскресенье — выходной. Телефон: +7 (4812) 700-300, e-mail: bibliotekasmolgu@mail.ru.",
+          "fr": "La bibliothèque se trouve au 2a, rue Przhevalskogo. Le service de prêt et la salle de lecture sont ouverts du lundi au vendredi de 9 h 00 à 18 h 00 ; le samedi, seul le prêt est ouvert, de 9 h 00 à 17 h 00 ; le dimanche, la bibliothèque est fermée. Téléphone : +7 (4812) 700-300 ; e-mail : bibliotekasmolgu@mail.ru.",
+          "zh": "图书馆地址：普热瓦利斯基街2a号。借阅处和阅览室周一至周五9:00至18:00开放；周六仅借阅处开放，时间9:00至17:00；周日闭馆。电话：+7 (4812) 700-300；邮箱：bibliotekasmolgu@mail.ru。"
+        }
+      },
+      {
+        "id": "contacts-medical",
+        "question": {
+          "ru": "Где находится медицинский кабинет?",
+          "fr": "Où se trouve l'infirmerie ?",
+          "zh": "医务室在哪里？"
+        },
+        "answer": {
+          "ru": "Медицинский кабинет университета расположен по адресу: ул. Пржевальского, д. 4Б, кабинет 112. В экстренной ситуации звоните по единому номеру экстренных служб — 112.",
+          "fr": "L'infirmerie de l'université se trouve au 4B, rue Przhevalskogo, bureau 112. En cas d'urgence, composez le numéro unique des services d'urgence : 112.",
+          "zh": "大学医务室位于普热瓦利斯基街4Б号112室。紧急情况请拨打统一紧急服务电话：112。"
+        }
+      },
+      {
+        "id": "contacts-testing",
+        "question": {
+          "ru": "Где сдать экзамен по русскому языку для документов?",
+          "fr": "Où passer l'examen de russe pour les documents ?",
+          "zh": "在哪里参加办理证件所需的俄语考试？"
+        },
+        "answer": {
+          "ru": "Центр тестирования иностранных граждан проводит экзамены по русскому языку, истории России и основам законодательства Российской Федерации. Они нужны для получения патента, разрешения на работу, разрешения на временное проживание или вида на жительство. Запись — по предварительной записи. Телефон: +7 (4812) 700-224, e-mail: testcenter@smolgu.ru, адрес: ул. Пржевальского, д. 4.",
+          "fr": "Le centre de tests pour citoyens étrangers organise les examens de russe, d'histoire de Russie et de bases de la législation russe. Ils sont nécessaires pour obtenir un brevet, un permis de travail, un titre de séjour temporaire ou une carte de résident. L'inscription se fait sur rendez-vous. Téléphone : +7 (4812) 700-224 ; e-mail : testcenter@smolgu.ru ; adresse : 4, rue Przhevalskogo.",
+          "zh": "外国公民测试中心举办俄语、俄罗斯历史及俄罗斯法律基础考试，用于办理专利、工作许可、临时居留许可或长期居留证。须提前预约。电话：+7 (4812) 700-224；邮箱：testcenter@smolgu.ru；地址：普热瓦利斯基街4号。"
+        }
+      },
+      {
+        "id": "contacts-hours",
+        "question": {
+          "ru": "Каков режим работы университета?",
+          "fr": "Quels sont les horaires de l'université ?",
+          "zh": "大学的作息时间是怎样的？"
+        },
+        "answer": {
+          "ru": "Службы университета работают по будням с 9:00 до 17:00, учебный процесс идёт с понедельника по субботу с 9:00 до 20:00. В учебных корпусах и общежитиях есть бесплатный Wi-Fi.",
+          "fr": "Les services de l'université sont ouverts du lundi au vendredi de 9 h 00 à 17 h 00 ; les cours ont lieu du lundi au samedi de 9 h 00 à 20 h 00. Un Wi-Fi gratuit est disponible dans les bâtiments d'enseignement et les foyers.",
+          "zh": "大学各部门周一至周五9:00至17:00办公；教学时间为周一至周六9:00至20:00。教学楼和学生宿舍提供免费Wi-Fi。"
+        }
+      }
+    ]
+  }
+]

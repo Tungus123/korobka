@@ -1,0 +1,119 @@
+[
+  {
+    "id": "main-building",
+    "coordinates": [
+      54.7848,
+      32.0455
+    ],
+    "name": {
+      "ru": "Главный корпус СмолГУ",
+      "fr": "Bâtiment principal de SmolGU",
+      "zh": "斯摩棱斯克国立大学主楼"
+    },
+    "images": [
+      "assets/main-building.jpg",
+      "assets/main-building-winter.jpg"
+    ],
+    "imageCredits": [
+      "Роман Сергеевич Сидоров, CC BY-SA 4.0, Wikimedia Commons",
+      "Zelyoniy.anton, CC BY-SA 4.0, Wikimedia Commons"
+    ],
+    "description": {
+      "ru": "Главный учебный корпус и юридический адрес университета: ул. Пржевальского, 4. В кампусе расположены учебные корпуса, зальный корпус, библиотека, столовая, спортивный комплекс и концертный зал. Здесь же находится ректорат.",
+      "fr": "Bâtiment principal d'enseignement et adresse officielle de l'université : rue Przhevalskogo, 4. Le campus comprend des bâtiments d'enseignement, le bâtiment des fêtes, une bibliothèque, une cantine, un complexe sportif et une salle de concert. Le rectorat s'y trouve également.",
+      "zh": "主教学楼，也是大学的法定地址：普热瓦利斯基街4号。校园内设有教学楼、礼堂楼、图书馆、食堂、体育中心和音乐厅。校长办公室也设在这里。"
+    }
+  },
+  {
+    "id": "dorm-1",
+    "coordinates": [
+      54.78087,
+      32.03675
+    ],
+    "name": {
+      "ru": "Общежитие № 1",
+      "fr": "Foyer étudiant n° 1",
+      "zh": "1号学生宿舍"
+    },
+    "description": {
+      "ru": "Студенческое общежитие СмолГУ на ул. Дзержинского, 23/1. В общежитии есть жилые комнаты, помещения для самостоятельных занятий и общие пространства, работает студенческий совет.",
+      "fr": "Foyer étudiant de SmolGU, rue Dzerzhinskogo, 23/1. Il dispose de chambres, de salles de travail et d'espaces communs ; un conseil étudiant y est actif.",
+      "zh": "斯摩棱斯克国立大学学生宿舍，捷尔任斯基街23/1号。宿舍设有居室、自习室和公共空间，并设有学生委员会。"
+    },
+    "images": [
+      "assets/dorm-1.jpg"
+    ],
+    "imageCredits": [
+      "Яндекс Карты"
+    ]
+  },
+  {
+    "id": "dorm-2",
+    "coordinates": [
+      54.77456,
+      32.05184
+    ],
+    "name": {
+      "ru": "Общежитие № 2",
+      "fr": "Foyer étudiant n° 2",
+      "zh": "2号学生宿舍"
+    },
+    "description": {
+      "ru": "Студенческое общежитие СмолГУ на ул. Урицкого, 13. Проживание предоставляется иногородним студентам и аспирантам на время обучения по договору найма.",
+      "fr": "Foyer étudiant de SmolGU, rue Uritskogo, 13. Il accueille les étudiants et doctorants non résidents pendant la durée de leurs études, dans le cadre d'un contrat de location.",
+      "zh": "斯摩棱斯克国立大学学生宿舍，乌里茨基街13号。根据住房租赁合同，为非本地学生和研究生提供学习期间的住宿。"
+    },
+    "images": [
+      "assets/dorm-2.jpg"
+    ],
+    "imageCredits": [
+      "Яндекс Карты"
+    ]
+  },
+  {
+    "id": "dorm-3",
+    "coordinates": [
+      54.76952,
+      32.035
+    ],
+    "name": {
+      "ru": "Общежитие № 3",
+      "fr": "Foyer étudiant n° 3",
+      "zh": "3号学生宿舍"
+    },
+    "description": {
+      "ru": "Студенческое общежитие СмолГУ на ул. Кирова, 27. В общежитии оборудованы жилые комнаты, помещения для занятий и общие пространства для отдыха и мероприятий.",
+      "fr": "Foyer étudiant de SmolGU, rue Kirova, 27. Il comprend des chambres, des salles de travail et des espaces communs pour la détente et les activités.",
+      "zh": "斯摩棱斯克国立大学学生宿舍，基洛夫街27号。宿舍设有居室、自习室以及用于休息和活动的公共空间。"
+    },
+    "images": [
+      "assets/dorm-3.jpg"
+    ],
+    "imageCredits": [
+      "Яндекс Карты"
+    ]
+  },
+  {
+    "id": "dorm-4",
+    "coordinates": [
+      54.785,
+      32.04785
+    ],
+    "name": {
+      "ru": "Общежитие № 4",
+      "fr": "Foyer étudiant n° 4",
+      "zh": "4号学生宿舍"
+    },
+    "description": {
+      "ru": "Студенческое общежитие СмолГУ на ул. Пржевальского, 2а, рядом с главным корпусом. Все общежития находятся в центральной части города, откуда удобно добираться до учебных корпусов.",
+      "fr": "Foyer étudiant de SmolGU, rue Przhevalskogo, 2a, à proximité du bâtiment principal. Tous les foyers se trouvent dans le centre-ville, à proximité des bâtiments d'enseignement.",
+      "zh": "斯摩棱斯克国立大学学生宿舍，普热瓦利斯基街2a号，紧邻主楼。所有宿舍均位于市中心，前往教学楼十分方便。"
+    },
+    "images": [
+      "assets/dorm-4.jpg"
+    ],
+    "imageCredits": [
+      "Яндекс Карты"
+    ]
+  }
+]

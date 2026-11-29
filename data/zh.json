@@ -1,0 +1,15 @@
+{
+  "app.title": "斯摩棱斯克国立大学",
+  "nav.info": "信息",
+  "nav.map": "地图",
+  "info.title": "实用信息",
+  "map.title": "城市地图",
+  "map.close": "关闭",
+  "map.prev": "上一张照片",
+  "map.next": "下一张照片",
+  "map.creditPrefix": "照片：",
+  "search.placeholder": "搜索",
+  "search.empty": "未找到结果",
+  "theme.dark": "深色主题",
+  "schematic.alt": "斯摩棱斯克国立大学校园示意图"
+}
