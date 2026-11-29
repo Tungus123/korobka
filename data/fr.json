@@ -1,0 +1,15 @@
+{
+  "app.title": "SmolGU",
+  "nav.info": "Informations",
+  "nav.map": "Carte",
+  "info.title": "Informations utiles",
+  "map.title": "Carte de la ville",
+  "map.close": "Fermer",
+  "map.prev": "Photo précédente",
+  "map.next": "Photo suivante",
+  "map.creditPrefix": "Photo : ",
+  "search.placeholder": "Recherche",
+  "search.empty": "Aucun résultat",
+  "theme.dark": "Thème sombre",
+  "schematic.alt": "Plan du campus de SmolGU"
+}

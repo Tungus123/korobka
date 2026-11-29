@@ -1,0 +1,12 @@
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Presentation test materials (kept outside the site repository)
+presentation/
+assets/presentation-phone*.png

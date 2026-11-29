@@ -1,0 +1,15 @@
+{
+  "app.title": "СмолГУ",
+  "nav.info": "Информация",
+  "nav.map": "Карта",
+  "info.title": "Полезная информация",
+  "map.title": "Карта города",
+  "map.close": "Закрыть",
+  "map.prev": "Предыдущее фото",
+  "map.next": "Следующее фото",
+  "map.creditPrefix": "Фото: ",
+  "search.placeholder": "Поиск",
+  "search.empty": "Ничего не найдено",
+  "theme.dark": "Тёмная тема",
+  "schematic.alt": "Схема кампуса СмолГУ"
+}
