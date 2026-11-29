@@ -7,7 +7,7 @@ window.schematicZoom = (() => {
   const zoomOutButton = document.getElementById('schematic-zoom-out');
   const zoomInButton = document.getElementById('schematic-zoom-in');
 
-  let zoomLevels = [1, 1.5, 2, 2.5, 3];
+  let zoomLevels = [1, 1.25, 1.5, 2, 2.5, 3];
   let levelIndex = 0;
   let lastFocus = null;
   let resizeTimer = null;
@@ -29,12 +29,12 @@ window.schematicZoom = (() => {
 
   function buildLevels() {
     const fit = Number(computeFit().toFixed(3));
-    zoomLevels = [...new Set([fit, 1, 1.5, 2, 2.5, 3])].sort((a, b) => a - b);
+    zoomLevels = [...new Set([fit, 1, 1.25, 1.5, 2, 2.5, 3])].sort((a, b) => a - b);
     levelIndex = Math.min(levelIndex, zoomLevels.length - 1);
   }
 
   function defaultLevel() {
-    const target = window.innerWidth < 700 ? 1.5 : computeFit();
+    const target = window.innerWidth < 700 ? 1.25 : computeFit();
     const index = zoomLevels.findIndex((value) => Math.abs(value - target) < 0.01);
     return index >= 0 ? index : 0;
   }

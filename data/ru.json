@@ -22,7 +22,7 @@
   "qr.alt": "QR-код со ссылкой на сайт",
   "schematic.open": "Увеличить схему кампуса",
   "schematic.modalTitle": "Схема кампуса",
-  "schematic.zoomHint": "Используйте + и −, чтобы приблизить",
+  "schematic.zoomHint": "Прокрутите и используйте + / −",
   "schematic.zoomIn": "Увеличить",
   "schematic.zoomOut": "Уменьшить",
   "schematic.close": "Закрыть"

@@ -339,26 +339,21 @@ body.is-tab-switching .bottom-nav {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
+  opacity: 0;
   pointer-events: none;
   z-index: 1;
+  transition: opacity 0.18s ease;
 }
 
 .view.active {
+  opacity: 1;
   pointer-events: auto;
+  z-index: 2;
 }
 
 #info-view {
   padding: 1rem 1rem 1.6rem;
-  background: var(--bg);
-  z-index: 2;
-  transform: translate3d(0, 0, 0);
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-body[data-active-tab="map"] #info-view {
-  transform: translate3d(-100%, 0, 0);
+  background: transparent;
 }
 
 .section-title {
@@ -1368,14 +1363,14 @@ body.zoom-open {
 
 @media (max-width: 480px) {
   .zoom-modal {
-    padding: 0;
+    padding: 0.65rem;
   }
 
   .zoom-dialog {
-    width: 100vw;
-    height: 100dvh;
-    border: 0;
-    border-radius: 0;
+    width: min(94vw, 560px);
+    height: auto;
+    max-height: min(80dvh, 680px);
+    border-radius: 20px;
   }
 
   .zoom-stage {

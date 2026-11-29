@@ -22,7 +22,7 @@
   "qr.alt": "网站二维码",
   "schematic.open": "放大校园示意图",
   "schematic.modalTitle": "校园示意图",
-  "schematic.zoomHint": "使用 + 和 − 缩放",
+  "schematic.zoomHint": "滑动并使用 + / −",
   "schematic.zoomIn": "放大",
   "schematic.zoomOut": "缩小",
   "schematic.close": "关闭"
