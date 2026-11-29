@@ -11,5 +11,13 @@
   "search.placeholder": "Recherche",
   "search.empty": "Aucun résultat",
   "theme.dark": "Thème sombre",
-  "schematic.alt": "Plan du campus de SmolGU"
+  "schematic.alt": "Plan du campus de SmolGU",
+  "qr.open": "Afficher le QR code",
+  "qr.title": "Ouvrir sur téléphone",
+  "qr.hint": "Scannez le code avec l’appareil photo",
+  "qr.copy": "Copier le lien",
+  "qr.copied": "Lien copié",
+  "qr.close": "Fermer",
+  "qr.local": "Adresse locale : elle ne s’ouvrira pas sur un téléphone. Publiez le site.",
+  "qr.alt": "QR code du site"
 }

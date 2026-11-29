@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="assets/logo.png?v=20261005" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="css/style.css?v=20261124l" />
+  <link rel="stylesheet" href="css/style.css?v=20261129a" />
 </head>
 <body>
   <div class="app-shell">
@@ -37,6 +37,22 @@
           <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false">FR</button>
           <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false">中文</button>
         </div>
+        <button
+          class="qr-toggle"
+          type="button"
+          id="qr-toggle"
+          data-i18n-aria="qr.open"
+          data-i18n-title="qr.open"
+          aria-label="Показать QR-код"
+          title="Показать QR-код"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.2" />
+            <rect x="14" y="3" width="7" height="7" rx="1.2" />
+            <rect x="3" y="14" width="7" height="7" rx="1.2" />
+            <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1" />
+          </svg>
+        </button>
         <button
           class="theme-toggle"
           type="button"
@@ -109,11 +125,27 @@
     </nav>
   </div>
 
+  <div class="qr-modal" id="qr-modal" hidden>
+    <div class="qr-backdrop" data-qr-close></div>
+    <div class="qr-card" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+      <button class="qr-close" type="button" data-qr-close data-i18n-aria="qr.close" aria-label="Закрыть">×</button>
+      <h2 class="qr-title" id="qr-title" data-i18n="qr.title">Открыть на телефоне</h2>
+      <p class="qr-hint" id="qr-hint" data-i18n="qr.hint">Наведите камеру телефона на код</p>
+      <div class="qr-code" id="qr-code" role="img" data-i18n-aria="qr.alt" aria-label="QR-код со ссылкой на сайт"></div>
+      <p class="qr-url" id="qr-url"></p>
+      <button class="qr-copy" type="button" id="qr-copy" data-i18n="qr.copy">Скопировать ссылку</button>
+      <p class="qr-status" id="qr-status" aria-live="polite"></p>
+      <p class="qr-local-note" id="qr-local-note" data-i18n="qr.local" hidden>Это локальный адрес — с телефона он не откроется. Опубликуйте сайт.</p>
+    </div>
+  </div>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-  <script src="js/theme.js?v=20261124l" defer></script>
-  <script src="js/i18n.js?v=20261124l" defer></script>
-  <script src="js/app.js?v=20261124l" defer></script>
-  <script src="js/map.js?v=20261124l" defer></script>
+  <script src="js/theme.js?v=20261129a" defer></script>
+  <script src="js/i18n.js?v=20261129a" defer></script>
+  <script src="js/app.js?v=20261129a" defer></script>
+  <script src="js/map.js?v=20261129a" defer></script>
+  <script src="js/qrcode.min.js?v=20261129a" defer></script>
+  <script src="js/qr.js?v=20261129a" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', async () => {
       if (window.theme && typeof window.theme.init === 'function') {
@@ -122,6 +154,10 @@
 
       if (window.app && typeof window.app.init === 'function') {
         window.app.init();
+      }
+
+      if (window.qrApp && typeof window.qrApp.init === 'function') {
+        window.qrApp.init();
       }
 
       if (window.i18n && typeof window.i18n.init === 'function') {

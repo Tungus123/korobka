@@ -38,6 +38,10 @@
 
 `assets/logo.png` — исходный логотип СмолГУ. `assets/logo-dark.png` — отдельная версия для тёмной темы: синие элементы перекрашены в светлый оттенок, красные акценты сохранены, фон прозрачный.
 
+## QR-код
+
+Генерация QR-кода выполняется локально библиотекой `qrcode-generator` 1.4.4 (Kazuhiko Arase, MIT License): https://github.com/kazuhikoarase/qrcode-generator. Файл библиотеки — `js/qrcode.min.js`, логика — `js/qr.js`. Внешние сервисы для генерации QR не используются.
+
 ## Картографические данные
 
 Тайлы карты — © OpenStreetMap contributors, лицензия ODbL: https://www.openstreetmap.org/copyright

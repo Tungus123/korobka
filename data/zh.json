@@ -11,5 +11,13 @@
   "search.placeholder": "搜索",
   "search.empty": "未找到结果",
   "theme.dark": "深色主题",
-  "schematic.alt": "斯摩棱斯克国立大学校园示意图"
+  "schematic.alt": "斯摩棱斯克国立大学校园示意图",
+  "qr.open": "显示二维码",
+  "qr.title": "在手机上打开",
+  "qr.hint": "用手机相机扫描二维码",
+  "qr.copy": "复制链接",
+  "qr.copied": "链接已复制",
+  "qr.close": "关闭",
+  "qr.local": "这是本地地址，手机无法打开。请先发布网站。",
+  "qr.alt": "网站二维码"
 }
