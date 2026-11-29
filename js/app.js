@@ -29,7 +29,7 @@ window.app = (() => {
     clearTimeout(switchTimer);
     switchTimer = setTimeout(() => {
       document.body.classList.remove('is-tab-switching');
-    }, 220);
+    }, 340);
 
     const views = document.querySelectorAll('.view');
     views.forEach((view) => {

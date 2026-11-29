@@ -19,5 +19,11 @@
   "qr.copied": "链接已复制",
   "qr.close": "关闭",
   "qr.local": "这是本地地址，手机无法打开。请先发布网站。",
-  "qr.alt": "网站二维码"
+  "qr.alt": "网站二维码",
+  "schematic.open": "放大校园示意图",
+  "schematic.modalTitle": "校园示意图",
+  "schematic.zoomHint": "使用 + 和 − 缩放",
+  "schematic.zoomIn": "放大",
+  "schematic.zoomOut": "缩小",
+  "schematic.close": "关闭"
 }

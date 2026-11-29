@@ -19,5 +19,11 @@
   "qr.copied": "Lien copié",
   "qr.close": "Fermer",
   "qr.local": "Adresse locale : elle ne s’ouvrira pas sur un téléphone. Publiez le site.",
-  "qr.alt": "QR code du site"
+  "qr.alt": "QR code du site",
+  "schematic.open": "Agrandir le plan du campus",
+  "schematic.modalTitle": "Plan du campus",
+  "schematic.zoomHint": "Utilisez + et − pour zoomer",
+  "schematic.zoomIn": "Zoom avant",
+  "schematic.zoomOut": "Zoom arrière",
+  "schematic.close": "Fermer"
 }

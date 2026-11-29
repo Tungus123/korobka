@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="assets/logo.png?v=20261005" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="css/style.css?v=20261129e" />
+  <link rel="stylesheet" href="css/style.css?v=20261129g" />
 </head>
 <body>
   <div class="app-shell">
@@ -89,8 +89,23 @@
               aria-label="Поиск"
             />
           </div>
-          <figure class="campus-schematic">
+          <figure
+            class="campus-schematic"
+            id="campus-schematic"
+            role="button"
+            tabindex="0"
+            aria-haspopup="dialog"
+            data-i18n-aria="schematic.open"
+            data-i18n-title="schematic.open"
+            aria-label="Увеличить схему кампуса"
+            title="Увеличить схему кампуса"
+          >
             <img id="campus-schematic-img" class="schematic-image" src="assets/campus-map-ru-light.svg?v=8" alt="Схема учебных корпусов СмолГУ" />
+            <span class="schematic-zoom" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
+              </svg>
+            </span>
           </figure>
           <div id="faq-list" class="faq-list"></div>
           <p id="faq-empty" class="faq-empty" data-i18n="search.empty" hidden>Ничего не найдено</p>
@@ -139,13 +154,32 @@
     </div>
   </div>
 
+  <div class="zoom-modal" id="schematic-modal" hidden>
+    <div class="zoom-backdrop" data-zoom-close></div>
+    <div class="zoom-dialog" role="dialog" aria-modal="true" aria-labelledby="schematic-modal-title">
+      <div class="zoom-toolbar">
+        <span class="zoom-title" id="schematic-modal-title" data-i18n="schematic.modalTitle">Схема кампуса</span>
+        <div class="zoom-actions">
+          <button class="zoom-btn" type="button" id="schematic-zoom-out" data-i18n-aria="schematic.zoomOut" aria-label="Уменьшить">−</button>
+          <button class="zoom-btn" type="button" id="schematic-zoom-in" data-i18n-aria="schematic.zoomIn" aria-label="Увеличить">+</button>
+          <button class="zoom-close" type="button" data-zoom-close data-i18n-aria="schematic.close" aria-label="Закрыть">×</button>
+        </div>
+      </div>
+      <div class="zoom-stage" id="schematic-stage">
+        <img class="zoom-image" id="schematic-large" src="assets/campus-map-ru-light.svg?v=8" alt="Схема кампуса СмолГУ" />
+      </div>
+      <p class="zoom-hint" data-i18n="schematic.zoomHint">Используйте + и −, чтобы приблизить</p>
+    </div>
+  </div>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-  <script src="js/theme.js?v=20261129a" defer></script>
-  <script src="js/i18n.js?v=20261129a" defer></script>
-  <script src="js/app.js?v=20261129e" defer></script>
-  <script src="js/map.js?v=20261129e" defer></script>
-  <script src="js/qrcode.min.js?v=20261129a" defer></script>
-  <script src="js/qr.js?v=20261129a" defer></script>
+  <script src="js/theme.js?v=20261129f" defer></script>
+  <script src="js/i18n.js?v=20261129f" defer></script>
+  <script src="js/app.js?v=20261129g" defer></script>
+  <script src="js/map.js?v=20261129f" defer></script>
+  <script src="js/qrcode.min.js?v=20261129f" defer></script>
+  <script src="js/qr.js?v=20261129f" defer></script>
+  <script src="js/schematic.js?v=20261129g" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', async () => {
       if (window.theme && typeof window.theme.init === 'function') {
@@ -158,6 +192,10 @@
 
       if (window.qrApp && typeof window.qrApp.init === 'function') {
         window.qrApp.init();
+      }
+
+      if (window.schematicZoom && typeof window.schematicZoom.init === 'function') {
+        window.schematicZoom.init();
       }
 
       if (window.i18n && typeof window.i18n.init === 'function') {
