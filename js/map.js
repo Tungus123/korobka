@@ -12,7 +12,9 @@ window.mapApp = (() => {
   function createTileLayer() {
     return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors',
-      maxZoom: 19
+      maxZoom: 19,
+      updateWhenIdle: true,
+      keepBuffer: 1
     });
   }
 
@@ -218,14 +220,6 @@ window.mapApp = (() => {
     state.card.classList.remove('visible');
   }
 
-  function invalidateMap() {
-    if (state.map) {
-      setTimeout(() => {
-        state.map.invalidateSize();
-      }, 150);
-    }
-  }
-
   function initMap() {
     const mapEl = document.getElementById('map');
     if (!mapEl || state.map) {
@@ -235,7 +229,8 @@ window.mapApp = (() => {
     state.map = L.map('map', {
       zoomControl: true,
       attributionControl: false,
-      closePopupOnClick: true
+      closePopupOnClick: true,
+      fadeAnimation: false
     }).setView([54.7826, 32.0453], 13);
 
     L.control.attribution({ position: 'topright', prefix: false }).addTo(state.map);
@@ -280,7 +275,6 @@ window.mapApp = (() => {
 
   return {
     initMap,
-    invalidateMap,
     updatePlaceCard,
     showPlaceCard,
     hidePlaceCard

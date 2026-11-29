@@ -4,6 +4,8 @@ window.app = (() => {
     query: ''
   };
 
+  let switchTimer = null;
+
   function normalize(value) {
     return String(value || '')
       .toLowerCase()
@@ -17,8 +19,17 @@ window.app = (() => {
       return;
     }
 
+    if (state.currentTab === tab && document.body.dataset.activeTab === tab) {
+      return;
+    }
+
     state.currentTab = tab;
     document.body.dataset.activeTab = tab;
+    document.body.classList.add('is-tab-switching');
+    clearTimeout(switchTimer);
+    switchTimer = setTimeout(() => {
+      document.body.classList.remove('is-tab-switching');
+    }, 340);
 
     const views = document.querySelectorAll('.view');
     views.forEach((view) => {
@@ -34,9 +45,6 @@ window.app = (() => {
       button.setAttribute('aria-selected', String(isActive));
     });
 
-    if (tab === 'map' && window.mapApp && typeof window.mapApp.invalidateMap === 'function') {
-      window.mapApp.invalidateMap();
-    }
   }
 
   function renderFaq() {

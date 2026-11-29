@@ -322,8 +322,19 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   flex: 0 0 200%;
   width: 200%;
   height: 100%;
-  transform: translateX(0);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;
+}
+
+body.is-tab-switching .page-track {
+  will-change: transform;
+}
+
+body.is-tab-switching .app-header,
+body.is-tab-switching .bottom-nav {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .view {
@@ -507,10 +518,12 @@ html[data-theme="dark"] .faq-search-input {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  transform: translateZ(0);
+  will-change: transform;
 }
 
 body[data-active-tab="map"] .page-track {
-  transform: translateX(-50%);
+  transform: translate3d(-50%, 0, 0);
 }
 
 #map {
