@@ -2,21 +2,25 @@ window.i18n = (() => {
   const STORAGE_KEY = 'smolgu-language';
   const supportedLanguages = ['ru', 'fr', 'zh'];
 
-  const state = {
-    currentLang: 'ru',
-    strings: {},
-    faq: [],
-    places: []
-  };
-
   function getSupportedLanguage(lang) {
     return supportedLanguages.includes(lang) ? lang : 'ru';
   }
 
   function getDefaultLanguage() {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return getSupportedLanguage(saved || 'ru');
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return getSupportedLanguage(saved || 'ru');
+    } catch (error) {
+      return 'ru';
+    }
   }
+
+  const state = {
+    currentLang: getDefaultLanguage(),
+    strings: {},
+    faq: [],
+    places: []
+  };
 
   async function loadJson(path) {
     const response = await fetch(path, { cache: 'no-cache' });

@@ -12,29 +12,57 @@ window.schematicZoom = (() => {
   let minZoom = 1;
   let maxZoom = MAX_ZOOM;
   let zoomScale = 1;
+  let baseWidth = 0;
+  let baseHeight = 0;
+  let contentWidth = 0;
+  let contentHeight = 0;
+  let offsetX = 0;
+  let offsetY = 0;
+  let padLeft = 0;
+  let padTop = 0;
   let lastFocus = null;
   let resizeTimer = null;
 
   const pointers = new Map();
   let gesture = null;
+  let gestureFrame = null;
 
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
   }
 
-  function computeFit() {
-    if (!stage || !largeImage) {
-      return 1;
+  function readStageMetrics() {
+    if (!stage) {
+      return;
     }
 
     const style = getComputedStyle(stage);
-    const width = Math.max(1, stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
-    const height = Math.max(1, stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom));
+    padLeft = parseFloat(style.paddingLeft) || 0;
+    padTop = parseFloat(style.paddingTop) || 0;
+    contentWidth = Math.max(1, stage.clientWidth - padLeft - (parseFloat(style.paddingRight) || 0));
+    contentHeight = Math.max(1, stage.clientHeight - padTop - (parseFloat(style.paddingBottom) || 0));
+  }
+
+  function measureImage() {
+    if (!largeImage) {
+      return;
+    }
+
     const naturalWidth = largeImage.naturalWidth || 900;
     const naturalHeight = largeImage.naturalHeight || 620;
-    const ratio = naturalWidth / naturalHeight;
+    const renderedWidth = largeImage.clientWidth;
+    const renderedHeight = largeImage.clientHeight;
 
-    return Math.min(1, Math.max(0.55, (height * ratio) / width));
+    baseWidth = renderedWidth || contentWidth;
+    baseHeight = renderedHeight || baseWidth / (naturalWidth / naturalHeight);
+  }
+
+  function computeFit() {
+    if (!baseWidth || !baseHeight) {
+      return 1;
+    }
+
+    return Math.min(1, Math.max(0.55, Math.min(contentWidth / baseWidth, contentHeight / baseHeight)));
   }
 
   function buildLevels() {
@@ -59,13 +87,42 @@ window.schematicZoom = (() => {
     }
   }
 
-  function applyZoom() {
+  function clampTranslation(x, y) {
+    const width = baseWidth * zoomScale;
+    const height = baseHeight * zoomScale;
+
+    if (width <= contentWidth) {
+      x = (contentWidth - width) / 2;
+    } else {
+      x = clamp(x, contentWidth - width, 0);
+    }
+
+    if (height <= contentHeight) {
+      y = (contentHeight - height) / 2;
+    } else {
+      y = clamp(y, contentHeight - height, 0);
+    }
+
+    return { x, y };
+  }
+
+  function applyTransform() {
     if (!largeImage) {
       return;
     }
 
-    largeImage.style.setProperty('--zoom', String(zoomScale));
+    const next = clampTranslation(offsetX, offsetY);
+    offsetX = next.x;
+    offsetY = next.y;
+
+    largeImage.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0) scale(${zoomScale})`;
     updateZoomButtons();
+  }
+
+  function centerImage() {
+    offsetX = (contentWidth - baseWidth * zoomScale) / 2;
+    offsetY = (contentHeight - baseHeight * zoomScale) / 2;
+    applyTransform();
   }
 
   function setScale(nextScale, preserveCenter = true) {
@@ -74,26 +131,17 @@ window.schematicZoom = (() => {
       return;
     }
 
-    let centerX = 0.5;
-    let centerY = 0.5;
-
-    if (preserveCenter && stage) {
-      centerX = (stage.scrollLeft + stage.clientWidth / 2) / Math.max(1, stage.scrollWidth);
-      centerY = (stage.scrollTop + stage.clientHeight / 2) / Math.max(1, stage.scrollHeight);
-    }
-
-    zoomScale = next;
-    applyZoom();
-
     if (preserveCenter) {
-      requestAnimationFrame(() => {
-        if (!stage) {
-          return;
-        }
-        stage.scrollLeft = centerX * stage.scrollWidth - stage.clientWidth / 2;
-        stage.scrollTop = centerY * stage.scrollHeight - stage.clientHeight / 2;
-      });
+      const anchorX = (contentWidth / 2 - offsetX) / zoomScale;
+      const anchorY = (contentHeight / 2 - offsetY) / zoomScale;
+      zoomScale = next;
+      offsetX = contentWidth / 2 - anchorX * zoomScale;
+      offsetY = contentHeight / 2 - anchorY * zoomScale;
+    } else {
+      zoomScale = next;
     }
+
+    applyTransform();
   }
 
   function stepZoom(direction) {
@@ -108,15 +156,6 @@ window.schematicZoom = (() => {
     if (next != null) {
       setScale(next, true);
     }
-  }
-
-  function centerStage() {
-    if (!stage) {
-      return;
-    }
-
-    stage.scrollLeft = Math.max(0, (stage.scrollWidth - stage.clientWidth) / 2);
-    stage.scrollTop = Math.max(0, (stage.scrollHeight - stage.clientHeight) / 2);
   }
 
   function syncLargeImage() {
@@ -135,17 +174,25 @@ window.schematicZoom = (() => {
     }
   }
 
-  function centerWhenReady() {
+  function layoutWhenReady() {
     if (!largeImage) {
       return;
     }
 
-    if (largeImage.complete && largeImage.naturalWidth) {
-      requestAnimationFrame(centerStage);
-      return;
-    }
+    const apply = () => {
+      requestAnimationFrame(() => {
+        readStageMetrics();
+        measureImage();
+        buildLevels();
+        applyTransform();
+      });
+    };
 
-    largeImage.addEventListener('load', () => requestAnimationFrame(centerStage), { once: true });
+    if (largeImage.complete && largeImage.naturalWidth) {
+      apply();
+    } else {
+      largeImage.addEventListener('load', apply, { once: true });
+    }
   }
 
   function open() {
@@ -157,10 +204,13 @@ window.schematicZoom = (() => {
     syncLargeImage();
     modal.hidden = false;
     document.body.classList.add('zoom-open');
+
+    readStageMetrics();
+    measureImage();
     buildLevels();
     zoomScale = clamp(defaultScale(), minZoom, maxZoom);
-    applyZoom();
-    centerWhenReady();
+    centerImage();
+    layoutWhenReady();
 
     const closeButton = modal.querySelector('.zoom-close');
     if (closeButton) {
@@ -177,6 +227,10 @@ window.schematicZoom = (() => {
     document.body.classList.remove('zoom-open');
     pointers.clear();
     gesture = null;
+    if (gestureFrame != null) {
+      cancelAnimationFrame(gestureFrame);
+      gestureFrame = null;
+    }
     if (stage) {
       stage.classList.remove('is-grabbing');
     }
@@ -219,6 +273,14 @@ window.schematicZoom = (() => {
       return;
     }
 
+    if (gestureFrame != null) {
+      cancelAnimationFrame(gestureFrame);
+      gestureFrame = null;
+    }
+
+    readStageMetrics();
+    measureImage();
+
     const points = [...pointers.values()];
 
     if (points.length === 1) {
@@ -226,8 +288,8 @@ window.schematicZoom = (() => {
         mode: 'pan',
         startX: points[0].x,
         startY: points[0].y,
-        scrollLeft: stage.scrollLeft,
-        scrollTop: stage.scrollTop
+        startOffsetX: offsetX,
+        startOffsetY: offsetY
       };
       return;
     }
@@ -236,15 +298,52 @@ window.schematicZoom = (() => {
       const [a, b] = points;
       const midX = (a.x + b.x) / 2;
       const midY = (a.y + b.y) / 2;
-      const rect = largeImage.getBoundingClientRect();
+      const rect = stage.getBoundingClientRect();
 
       gesture = {
         mode: 'pinch',
         startDistance: Math.max(1, pointerDistance(a, b)),
         startScale: zoomScale,
-        anchorX: (midX - rect.left) / Math.max(1, rect.width),
-        anchorY: (midY - rect.top) / Math.max(1, rect.height)
+        rect,
+        anchorX: (midX - rect.left - padLeft - offsetX) / zoomScale,
+        anchorY: (midY - rect.top - padTop - offsetY) / zoomScale
       };
+    }
+  }
+
+  function processGesture() {
+    gestureFrame = null;
+
+    if (!stage || !gesture) {
+      return;
+    }
+
+    const points = [...pointers.values()];
+
+    if (gesture.mode === 'pan' && points.length === 1) {
+      offsetX = gesture.startOffsetX + (points[0].x - gesture.startX);
+      offsetY = gesture.startOffsetY + (points[0].y - gesture.startY);
+      applyTransform();
+      return;
+    }
+
+    if (gesture.mode === 'pinch' && points.length >= 2) {
+      const [a, b] = points;
+      const distance = Math.max(1, pointerDistance(a, b));
+      const nextScale = clamp(gesture.startScale * (distance / gesture.startDistance), minZoom, maxZoom);
+      const midX = (a.x + b.x) / 2;
+      const midY = (a.y + b.y) / 2;
+
+      zoomScale = nextScale;
+      offsetX = midX - gesture.rect.left - padLeft - gesture.anchorX * zoomScale;
+      offsetY = midY - gesture.rect.top - padTop - gesture.anchorY * zoomScale;
+      applyTransform();
+    }
+  }
+
+  function scheduleGesture() {
+    if (gestureFrame == null) {
+      gestureFrame = requestAnimationFrame(processGesture);
     }
   }
 
@@ -259,19 +358,15 @@ window.schematicZoom = (() => {
 
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (stage.setPointerCapture) {
-      correctPointerCapture(event.pointerId);
+      try {
+        stage.setPointerCapture(event.pointerId);
+      } catch (error) {
+        /* ignore */
+      }
     }
     stage.classList.add('is-grabbing');
     event.preventDefault();
     startGesture();
-  }
-
-  function correctPointerCapture(pointerId) {
-    try {
-      stage.setPointerCapture(pointerId);
-    } catch (error) {
-      /* ignore */
-    }
   }
 
   function onPointerMove(event) {
@@ -284,38 +379,12 @@ window.schematicZoom = (() => {
 
     if (!gesture) {
       startGesture();
-      return;
-    }
-
-    const points = [...pointers.values()];
-
-    if (gesture.mode === 'pan' && points.length === 1) {
-      stage.scrollLeft = gesture.scrollLeft - (points[0].x - gesture.startX);
-      stage.scrollTop = gesture.scrollTop - (points[0].y - gesture.startY);
-      return;
-    }
-
-    if (gesture.mode === 'pinch' && points.length >= 2) {
-      const [a, b] = points;
-      const distance = Math.max(1, pointerDistance(a, b));
-      const nextScale = clamp(gesture.startScale * (distance / gesture.startDistance), minZoom, maxZoom);
-
-      if (Math.abs(nextScale - zoomScale) < 0.001) {
+      if (!gesture) {
         return;
       }
-
-      zoomScale = nextScale;
-      applyZoom();
-
-      const midX = (a.x + b.x) / 2;
-      const midY = (a.y + b.y) / 2;
-      const rect = largeImage.getBoundingClientRect();
-      const targetX = rect.left + gesture.anchorX * rect.width;
-      const targetY = rect.top + gesture.anchorY * rect.height;
-
-      stage.scrollLeft += targetX - midX;
-      stage.scrollTop += targetY - midY;
     }
+
+    scheduleGesture();
   }
 
   function onPointerUp(event) {
@@ -326,6 +395,11 @@ window.schematicZoom = (() => {
     pointers.delete(event.pointerId);
     if (stage && stage.hasPointerCapture && stage.hasPointerCapture(event.pointerId)) {
       stage.releasePointerCapture(event.pointerId);
+    }
+
+    if (gestureFrame != null) {
+      cancelAnimationFrame(gestureFrame);
+      gestureFrame = null;
     }
 
     if (!pointers.size) {
@@ -391,9 +465,10 @@ window.schematicZoom = (() => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         if (!modal.hidden) {
+          readStageMetrics();
+          measureImage();
           buildLevels();
-          applyZoom();
-          centerWhenReady();
+          applyTransform();
         }
       }, 140);
     });
@@ -402,7 +477,7 @@ window.schematicZoom = (() => {
       const observer = new MutationObserver(() => {
         if (!modal.hidden) {
           syncLargeImage();
-          centerWhenReady();
+          layoutWhenReady();
         }
       });
       observer.observe(sourceImage, { attributes: true, attributeFilter: ['src', 'alt'] });

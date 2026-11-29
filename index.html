@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="assets/logo.png?v=20261005" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="css/style.css?v=20261129i" />
+  <link rel="stylesheet" href="css/style.css?v=20261129j" />
 </head>
 <body>
   <div class="app-shell">
@@ -100,7 +100,26 @@
             aria-label="Увеличить схему кампуса"
             title="Увеличить схему кампуса"
           >
-            <img id="campus-schematic-img" class="schematic-image" src="assets/campus-map-ru-light.svg?v=8" alt="Схема учебных корпусов СмолГУ" />
+            <img id="campus-schematic-img" class="schematic-image" alt="Схема учебных корпусов СмолГУ" />
+            <script>
+              (function () {
+                var image = document.getElementById('campus-schematic-img');
+                if (!image) {
+                  return;
+                }
+                var theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+                var lang = 'ru';
+                try {
+                  var saved = localStorage.getItem('smolgu-language');
+                  if (saved === 'fr' || saved === 'zh') {
+                    lang = saved;
+                  }
+                } catch (error) {
+                  /* storage may be unavailable */
+                }
+                image.src = 'assets/campus-map-' + lang + '-' + theme + '.svg?v=8';
+              })();
+            </script>
             <span class="schematic-zoom" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
@@ -166,19 +185,19 @@
         </div>
       </div>
       <div class="zoom-stage" id="schematic-stage">
-        <img class="zoom-image" id="schematic-large" src="assets/campus-map-ru-light.svg?v=8" alt="Схема кампуса СмолГУ" />
+        <img class="zoom-image" id="schematic-large" alt="Схема кампуса СмолГУ" />
       </div>
     </div>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-  <script src="js/theme.js?v=20261129i" defer></script>
-  <script src="js/i18n.js?v=20261129i" defer></script>
-  <script src="js/app.js?v=20261129i" defer></script>
-  <script src="js/map.js?v=20261129i" defer></script>
-  <script src="js/qrcode.min.js?v=20261129i" defer></script>
-  <script src="js/qr.js?v=20261129i" defer></script>
-  <script src="js/schematic.js?v=20261129i" defer></script>
+  <script src="js/theme.js?v=20261129j" defer></script>
+  <script src="js/i18n.js?v=20261129j" defer></script>
+  <script src="js/app.js?v=20261129j" defer></script>
+  <script src="js/map.js?v=20261129j" defer></script>
+  <script src="js/qrcode.min.js?v=20261129j" defer></script>
+  <script src="js/qr.js?v=20261129j" defer></script>
+  <script src="js/schematic.js?v=20261129j" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', async () => {
       if (window.theme && typeof window.theme.init === 'function') {
