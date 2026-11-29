@@ -1320,6 +1320,13 @@ body.qr-open {
   background: var(--bg);
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.zoom-stage.is-grabbing {
+  cursor: grabbing;
 }
 
 .zoom-image {
@@ -1331,15 +1338,9 @@ body.qr-open {
   background: #ffffff;
   border-radius: 14px;
   box-shadow: var(--shadow-soft);
-}
-
-.zoom-hint {
-  margin: 0;
-  padding: 0.45rem 0.8rem;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.74rem;
-  text-align: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 body.zoom-open {

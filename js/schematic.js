@@ -7,10 +7,20 @@ window.schematicZoom = (() => {
   const zoomOutButton = document.getElementById('schematic-zoom-out');
   const zoomInButton = document.getElementById('schematic-zoom-in');
 
+  const MAX_ZOOM = 3;
   let zoomLevels = [1, 1.25, 1.5, 2, 2.5, 3];
-  let levelIndex = 0;
+  let minZoom = 1;
+  let maxZoom = MAX_ZOOM;
+  let zoomScale = 1;
   let lastFocus = null;
   let resizeTimer = null;
+
+  const pointers = new Map();
+  let gesture = null;
+
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
 
   function computeFit() {
     if (!stage || !largeImage) {
@@ -28,23 +38,75 @@ window.schematicZoom = (() => {
   }
 
   function buildLevels() {
-    const fit = Number(computeFit().toFixed(3));
-    zoomLevels = [...new Set([fit, 1, 1.25, 1.5, 2, 2.5, 3])].sort((a, b) => a - b);
-    levelIndex = Math.min(levelIndex, zoomLevels.length - 1);
+    minZoom = Number(computeFit().toFixed(3));
+    maxZoom = MAX_ZOOM;
+    zoomLevels = [...new Set([minZoom, 1, 1.25, 1.5, 2, 2.5, maxZoom])]
+      .filter((value) => value >= minZoom - 0.001)
+      .sort((a, b) => a - b);
+    zoomScale = clamp(zoomScale, minZoom, maxZoom);
   }
 
-  function defaultLevel() {
-    const target = window.innerWidth < 700 ? 1.25 : computeFit();
-    const index = zoomLevels.findIndex((value) => Math.abs(value - target) < 0.01);
-    return index >= 0 ? index : 0;
+  function defaultScale() {
+    return window.innerWidth < 700 ? 1.25 : minZoom;
   }
 
   function updateZoomButtons() {
     if (zoomOutButton) {
-      zoomOutButton.disabled = levelIndex === 0;
+      zoomOutButton.disabled = zoomScale <= minZoom + 0.001;
     }
     if (zoomInButton) {
-      zoomInButton.disabled = levelIndex === zoomLevels.length - 1;
+      zoomInButton.disabled = zoomScale >= maxZoom - 0.001;
+    }
+  }
+
+  function applyZoom() {
+    if (!largeImage) {
+      return;
+    }
+
+    largeImage.style.setProperty('--zoom', String(zoomScale));
+    updateZoomButtons();
+  }
+
+  function setScale(nextScale, preserveCenter = true) {
+    const next = clamp(nextScale, minZoom, maxZoom);
+    if (Math.abs(next - zoomScale) < 0.001) {
+      return;
+    }
+
+    let centerX = 0.5;
+    let centerY = 0.5;
+
+    if (preserveCenter && stage) {
+      centerX = (stage.scrollLeft + stage.clientWidth / 2) / Math.max(1, stage.scrollWidth);
+      centerY = (stage.scrollTop + stage.clientHeight / 2) / Math.max(1, stage.scrollHeight);
+    }
+
+    zoomScale = next;
+    applyZoom();
+
+    if (preserveCenter) {
+      requestAnimationFrame(() => {
+        if (!stage) {
+          return;
+        }
+        stage.scrollLeft = centerX * stage.scrollWidth - stage.clientWidth / 2;
+        stage.scrollTop = centerY * stage.scrollHeight - stage.clientHeight / 2;
+      });
+    }
+  }
+
+  function stepZoom(direction) {
+    let next = null;
+
+    if (direction > 0) {
+      next = zoomLevels.find((value) => value > zoomScale + 0.01);
+    } else {
+      next = [...zoomLevels].reverse().find((value) => value < zoomScale - 0.01);
+    }
+
+    if (next != null) {
+      setScale(next, true);
     }
   }
 
@@ -55,36 +117,6 @@ window.schematicZoom = (() => {
 
     stage.scrollLeft = Math.max(0, (stage.scrollWidth - stage.clientWidth) / 2);
     stage.scrollTop = Math.max(0, (stage.scrollHeight - stage.clientHeight) / 2);
-  }
-
-  function applyZoom() {
-    if (!largeImage) {
-      return;
-    }
-
-    largeImage.style.setProperty('--zoom', String(zoomLevels[levelIndex]));
-    updateZoomButtons();
-  }
-
-  function changeZoom(nextIndex) {
-    const next = Math.min(zoomLevels.length - 1, Math.max(0, nextIndex));
-    if (next === levelIndex) {
-      return;
-    }
-
-    const centerX = stage ? (stage.scrollLeft + stage.clientWidth / 2) / Math.max(1, stage.scrollWidth) : 0.5;
-    const centerY = stage ? (stage.scrollTop + stage.clientHeight / 2) / Math.max(1, stage.scrollHeight) : 0.5;
-
-    levelIndex = next;
-    applyZoom();
-
-    requestAnimationFrame(() => {
-      if (!stage) {
-        return;
-      }
-      stage.scrollLeft = centerX * stage.scrollWidth - stage.clientWidth / 2;
-      stage.scrollTop = centerY * stage.scrollHeight - stage.clientHeight / 2;
-    });
   }
 
   function syncLargeImage() {
@@ -126,7 +158,7 @@ window.schematicZoom = (() => {
     modal.hidden = false;
     document.body.classList.add('zoom-open');
     buildLevels();
-    levelIndex = defaultLevel();
+    zoomScale = clamp(defaultScale(), minZoom, maxZoom);
     applyZoom();
     centerWhenReady();
 
@@ -143,6 +175,11 @@ window.schematicZoom = (() => {
 
     modal.hidden = true;
     document.body.classList.remove('zoom-open');
+    pointers.clear();
+    gesture = null;
+    if (stage) {
+      stage.classList.remove('is-grabbing');
+    }
 
     if (lastFocus && typeof lastFocus.focus === 'function') {
       lastFocus.focus();
@@ -173,6 +210,135 @@ window.schematicZoom = (() => {
     }
   }
 
+  function pointerDistance(a, b) {
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  }
+
+  function startGesture() {
+    if (!stage || !largeImage) {
+      return;
+    }
+
+    const points = [...pointers.values()];
+
+    if (points.length === 1) {
+      gesture = {
+        mode: 'pan',
+        startX: points[0].x,
+        startY: points[0].y,
+        scrollLeft: stage.scrollLeft,
+        scrollTop: stage.scrollTop
+      };
+      return;
+    }
+
+    if (points.length >= 2) {
+      const [a, b] = points;
+      const midX = (a.x + b.x) / 2;
+      const midY = (a.y + b.y) / 2;
+      const rect = largeImage.getBoundingClientRect();
+
+      gesture = {
+        mode: 'pinch',
+        startDistance: Math.max(1, pointerDistance(a, b)),
+        startScale: zoomScale,
+        anchorX: (midX - rect.left) / Math.max(1, rect.width),
+        anchorY: (midY - rect.top) / Math.max(1, rect.height)
+      };
+    }
+  }
+
+  function onPointerDown(event) {
+    if (!stage) {
+      return;
+    }
+
+    if (event.pointerType === 'mouse' && event.button !== 0) {
+      return;
+    }
+
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (stage.setPointerCapture) {
+      correctPointerCapture(event.pointerId);
+    }
+    stage.classList.add('is-grabbing');
+    event.preventDefault();
+    startGesture();
+  }
+
+  function correctPointerCapture(pointerId) {
+    try {
+      stage.setPointerCapture(pointerId);
+    } catch (error) {
+      /* ignore */
+    }
+  }
+
+  function onPointerMove(event) {
+    if (!pointers.has(event.pointerId)) {
+      return;
+    }
+
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    event.preventDefault();
+
+    if (!gesture) {
+      startGesture();
+      return;
+    }
+
+    const points = [...pointers.values()];
+
+    if (gesture.mode === 'pan' && points.length === 1) {
+      stage.scrollLeft = gesture.scrollLeft - (points[0].x - gesture.startX);
+      stage.scrollTop = gesture.scrollTop - (points[0].y - gesture.startY);
+      return;
+    }
+
+    if (gesture.mode === 'pinch' && points.length >= 2) {
+      const [a, b] = points;
+      const distance = Math.max(1, pointerDistance(a, b));
+      const nextScale = clamp(gesture.startScale * (distance / gesture.startDistance), minZoom, maxZoom);
+
+      if (Math.abs(nextScale - zoomScale) < 0.001) {
+        return;
+      }
+
+      zoomScale = nextScale;
+      applyZoom();
+
+      const midX = (a.x + b.x) / 2;
+      const midY = (a.y + b.y) / 2;
+      const rect = largeImage.getBoundingClientRect();
+      const targetX = rect.left + gesture.anchorX * rect.width;
+      const targetY = rect.top + gesture.anchorY * rect.height;
+
+      stage.scrollLeft += targetX - midX;
+      stage.scrollTop += targetY - midY;
+    }
+  }
+
+  function onPointerUp(event) {
+    if (!pointers.has(event.pointerId)) {
+      return;
+    }
+
+    pointers.delete(event.pointerId);
+    if (stage && stage.hasPointerCapture && stage.hasPointerCapture(event.pointerId)) {
+      stage.releasePointerCapture(event.pointerId);
+    }
+
+    if (!pointers.size) {
+      gesture = null;
+      if (stage) {
+        stage.classList.remove('is-grabbing');
+      }
+      return;
+    }
+
+    startGesture();
+  }
+
   function init() {
     if (!figure || !modal || figure.dataset.zoomBound === 'true') {
       return;
@@ -191,17 +357,27 @@ window.schematicZoom = (() => {
     modal.querySelectorAll('[data-zoom-close]').forEach((element) => element.addEventListener('click', close));
 
     if (zoomOutButton) {
-      zoomOutButton.addEventListener('click', () => changeZoom(levelIndex - 1));
+      zoomOutButton.addEventListener('click', () => stepZoom(-1));
     }
 
     if (zoomInButton) {
-      zoomInButton.addEventListener('click', () => changeZoom(levelIndex + 1));
+      zoomInButton.addEventListener('click', () => stepZoom(1));
     }
 
     if (largeImage) {
       largeImage.addEventListener('dblclick', () => {
-        changeZoom(levelIndex === zoomLevels.length - 1 ? defaultLevel() : zoomLevels.length - 1);
+        setScale(zoomScale >= maxZoom - 0.01 ? defaultScale() : maxZoom, true);
       });
+    }
+
+    if (stage) {
+      stage.addEventListener('pointerdown', onPointerDown, { passive: false });
+      stage.addEventListener('pointermove', onPointerMove, { passive: false });
+      stage.addEventListener('pointerup', onPointerUp);
+      stage.addEventListener('pointercancel', onPointerUp);
+      stage.addEventListener('lostpointercapture', onPointerUp);
+      stage.addEventListener('gesturestart', (event) => event.preventDefault(), { passive: false });
+      stage.addEventListener('gesturechange', (event) => event.preventDefault(), { passive: false });
     }
 
     document.addEventListener('keydown', (event) => {
