@@ -82,20 +82,6 @@ window.app = (() => {
       `;
     }).join('');
 
-    const firstGroup = container.querySelector('.group-toggle');
-    const firstContent = firstGroup ? firstGroup.nextElementSibling : null;
-    if (firstGroup && firstContent) {
-      firstGroup.setAttribute('aria-expanded', 'true');
-      firstContent.hidden = false;
-    }
-
-    const firstQuestion = firstContent ? firstContent.querySelector('.faq-question') : null;
-    const firstAnswer = firstQuestion ? firstQuestion.nextElementSibling : null;
-    if (firstQuestion && firstAnswer) {
-      firstQuestion.setAttribute('aria-expanded', 'true');
-      firstAnswer.hidden = false;
-    }
-
     applySearch();
   }
 
