@@ -318,17 +318,9 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 }
 
 .page-track {
-  display: flex;
-  flex: 0 0 200%;
-  width: 200%;
+  position: relative;
+  width: 100%;
   height: 100%;
-  transform: translate3d(0, 0, 0);
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  backface-visibility: hidden;
-}
-
-body.is-tab-switching .page-track {
-  will-change: transform;
 }
 
 body.is-tab-switching .app-header,
@@ -338,15 +330,25 @@ body.is-tab-switching .bottom-nav {
 }
 
 .view {
-  position: relative;
-  flex: 0 0 50%;
-  width: 50%;
+  position: absolute;
+  inset: 0;
+  width: 100%;
   min-height: 0;
   height: 100%;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.18s ease;
+}
+
+.view.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
 }
 
 #info-view {
@@ -520,10 +522,6 @@ html[data-theme="dark"] .faq-search-input {
   overflow: hidden;
   transform: translateZ(0);
   will-change: transform;
-}
-
-body[data-active-tab="map"] .page-track {
-  transform: translate3d(-50%, 0, 0);
 }
 
 #map {
@@ -985,6 +983,7 @@ html[data-theme="dark"] .leaflet-bar a + a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .view,
   .page-track {
     transition: none;
   }
